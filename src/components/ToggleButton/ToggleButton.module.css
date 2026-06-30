@@ -1,0 +1,154 @@
+/* ===== Container ===== */
+.toggle {
+  position: relative;
+  width: 365px;
+  height: 145px;
+  border-radius: 200px;
+  overflow: hidden;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  background-color: #05649a;
+
+  /* Figma: 2× inner shadow + 2× drop shadow on the frame */
+  box-shadow:
+    inset 0 7px 9px rgba(0, 0, 0, 0.25),
+    inset 0 1px 15px rgba(0, 0, 0, 0.25),
+    3px 7px 8px rgba(0, 0, 0, 0.25),
+    1px -6px 13px rgba(0, 0, 0, 0.25);
+
+  transition: background-color 0.5s ease;
+}
+
+.toggle:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.dark {
+  background-color: #000000;
+}
+
+/* ===== Cloud SVG ===== */
+.cloud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ===== Stars SVG ===== */
+.stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease 0.1s;
+}
+
+.starsVisible {
+  opacity: 1;
+}
+
+/* ===== Knob group ===== */
+/*
+ * Origin = knob centre. Slides from (80,72) [day] to (283,77) [night].
+ * Knob centre in frame coords:
+ *   day  → top-left (20,12) + half-size (60,60) = (80, 72)
+ *   night → top-left (223,17) + half-size (60,60) = (283, 77)
+ */
+.knobGroup {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  transform: translate(80px, 72px);
+  transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 3;
+}
+
+.dark .knobGroup {
+  transform: translate(283px, 77px);
+}
+
+/* ===== Glow rings ===== */
+/*
+ * 3 white ellipses at 10% opacity each — identical to Figma's "ray" group.
+ * Where they overlap the opacity stacks (10% → 20% → 30%), creating
+ * concentric banded arcs once clipped by the container's overflow:hidden.
+ */
+.ring {
+  position: absolute;
+  border-radius: 50%;
+  background: white;
+  opacity: 0.1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.ringLg { width: 320px; height: 262px; }
+.ringMd { width: 256px; height: 226px; }
+.ringSm { width: 204px; height: 204px; }
+
+/* ===== Knob ===== */
+.knob {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  overflow: hidden;
+  transform: translate(-50%, -50%);
+
+  background: #eae32d;
+
+  /* Figma: drop shadow from parent frame + 2× inner shadow (highlight + rim) */
+  box-shadow:
+    2px 5px 15px rgba(0, 0, 0, 0.25),
+    inset 4px 3px 4px rgba(255, 255, 255, 0.63),
+    inset 0 -7px 4px #797017;
+
+  transition:
+    background 0.5s ease,
+    box-shadow 0.5s ease;
+}
+
+.dark .knob {
+  background: #c2c2c2;
+
+  /* Figma: 2× drop shadow + 2× inner shadow on moon circle */
+  box-shadow:
+    2px 5px 15px rgba(0, 0, 0, 0.25),
+    2px 7px 18px rgba(0, 0, 0, 0.25),
+    2px -3px 4px rgba(0, 0, 0, 0.24),
+    inset 1px 6px 7px rgba(23, 23, 23, 0.2),
+    inset 0 -3px 4px rgba(70, 70, 70, 0.2);
+}
+
+/* ===== Moon craters ===== */
+.craterGroup {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.crater {
+  position: absolute;
+  border-radius: 50%;
+  background: #aeb7bc;
+
+  /* Figma: 2× inner shadow (depth) + 1× drop shadow */
+  box-shadow:
+    inset 1px 3px 7px rgba(0, 0, 0, 0.25),
+    inset -7px 7px 12px rgba(0, 0, 0, 0.25),
+    2px 4px 8px rgba(0, 0, 0, 0.25);
+}
+
+/* Positions are relative to the 120×120 moon knob top-left */
+.crater1 { left: 22px; top: 45px; width: 37px; height: 35px; }
+.crater2 { left: 59px; top: 21px; width: 30px; height: 30px; }
+.crater3 { left: 67px; top: 73px; width: 20px; height: 20px; }
